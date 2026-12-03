@@ -81,9 +81,9 @@
         inherit meta;
       } ''
         mkdir $out
-        ln -s ${left}/zmk.uf2 $out/toucan_left.uf2
-        ln -s ${right}/zmk.uf2 $out/toucan_right.uf2
-        ln -s ${settings-reset}/zmk.uf2 $out/settings_reset.uf2
+        cp ${left}/zmk.uf2 $out/toucan_left.uf2
+        cp ${right}/zmk.uf2 $out/toucan_right.uf2
+        cp ${settings-reset}/zmk.uf2 $out/settings_reset.uf2
       '';
     });
 
