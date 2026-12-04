@@ -3,7 +3,14 @@
 #include <dt-bindings/zmk/keys.h>
 
 / {
-    conditional_layers { compatible = "zmk,conditional-layers"; };
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        bloooing {
+            if-layers = <2 3>;
+            then-layer = <4>;
+        };
+    };
 
     behaviors {
         dot_excl: dot_excl {
@@ -42,10 +49,10 @@
 
         Cozy {
             bindings = <
-&trans  &trans         &kp LEFT_BRACE        &kp RIGHT_BRACE        &trans            &trans    &trans             &kp LC(LEFT)          &kp LC(DOWN)           &kp LC(UP_ARROW)  &kp LC(RIGHT)  &kp LC(BACKSPACE)
-&trans  &kp LESS_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp GREATER_THAN  &trans    &kp GRAVE          &kp LEFT              &kp DOWN               &kp UP_ARROW      &kp RIGHT      &kp COLON
-&trans  &trans         &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &trans            &trans    &trans             &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &trans            &kp SEMICOLON  &trans
-                                             &trans                 &kp TAB           &trans    &kp LC(BACKSPACE)  &trans                &trans
+&trans  &trans         &kp LEFT_BRACE        &kp RIGHT_BRACE        &trans         &trans    &trans             &kp LC(LEFT)  &kp LC(DOWN)          &kp LC(UP_ARROW)       &kp LC(RIGHT)  &kp LC(BACKSPACE)
+&trans  &kp LESS_THAN  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp COLON      &trans    &kp GRAVE          &kp LEFT      &kp DOWN              &kp UP_ARROW           &kp RIGHT      &kp COLON
+&trans  &trans         &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp SEMICOLON  &trans    &trans             &kp GRAVE     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp SEMICOLON  &trans
+                                             &trans                 &kp TAB        &trans    &kp LC(BACKSPACE)  &trans        &trans
             >;
 
             label = "Cozy";
@@ -62,14 +69,25 @@
             label = "Noom";
         };
 
-        media {
-            display-name = "Media";
+        Navv {
+            display-name = "Navv";
             bindings = <
-&kp F1      &kp F2          &kp F3        &kp F4        &kp F5        &kp F6          &trans  &trans      &kp C_VOLUME_UP    &trans      &trans  &trans
-&bt BT_CLR  &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &trans  &kp C_PREV  &kp C_VOLUME_DOWN  &kp C_NEXT  &trans  &kp PRINTSCREEN
-&trans      &studio_unlock  &trans        &trans        &trans        &trans          &trans  &trans      &kp C_PLAY_PAUSE   &trans      &trans  &trans
-                                          &trans        &trans        &trans          &trans  &trans      &trans
+&trans  &trans      &kp RA(N7)        &kp RA(N8)        &kp RA(N9)        &trans             &trans         &kp RA(LS(H))  &kp RA(LS(J))  &kp RA(LS(K))  &kp RA(LS(L))   &kp C_VOLUME_UP
+&trans  &kp RA(Y)   &kp RA(N4)        &kp RA(N5)        &kp RA(N6)        &kp RS(RA(TAB))    &kp RA(COMMA)  &kp RA(H)      &kp RA(J)      &kp RA(K)      &kp RA(L)       &kp C_VOLUME_DOWN
+&trans  &kp RA(N0)  &kp RA(NUMBER_1)  &kp RA(NUMBER_2)  &kp RA(NUMBER_3)  &trans             &kp RA(SLASH)  &kp LS(RA(F))  &trans         &trans         &kp C_PREVIOUS  &kp C_NEXT
+                                      &trans            &kp RA(TAB)       &trans             &trans         &trans         &trans
             >;
+        };
+
+        Bloo {
+            bindings = <
+&bt BT_CLR  &trans        &trans        &trans        &trans        &studio_unlock    &trans  &trans  &trans  &trans  &trans  &trans
+&trans      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &trans  &trans  &trans  &trans  &trans  &trans
+&trans      &trans        &trans        &trans        &trans        &trans            &trans  &trans  &trans  &trans  &trans  &trans
+                                        &trans        &trans        &trans            &trans  &trans  &trans
+            >;
+
+            label = "Bloo";
         };
 
         Math {
@@ -88,6 +106,16 @@
 &kp LCTRL  &trans  &kp F4  &kp F5    &kp F6  &kp F11      &trans        &trans      &trans        &trans  &trans  &trans
 &bt LSHFT  &trans  &kp F1  &kp F2    &kp F3  &kp F10      &trans        &trans      &trans        &trans  &trans  &trans
                            &kp LGUI  &mo 0   &kp SPACE    &kp RET       &mo 0       &kp RALT
+            >;
+        };
+
+        Old-Navv {
+            display-name = "ONavv";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans    &kp RA(Z)   &kp RA(N7)        &kp RA(N8)  &kp RA(N9)        &trans          &kp C_VOLUME_UP
+&trans  &trans  &trans  &trans  &trans  &trans    &kp RA(Y)   &kp RA(NUMBER_4)  &kp RA(N5)  &kp RA(N6)        &trans          &kp C_VOLUME_DOWN
+&trans  &trans  &trans  &trans  &trans  &trans    &kp RA(N0)  &kp RA(N1)        &kp RA(N2)  &kp RA(NUMBER_3)  &kp C_PREVIOUS  &kp C_NEXT
+                        &trans  &trans  &trans    &trans      &trans            &trans
             >;
         };
 

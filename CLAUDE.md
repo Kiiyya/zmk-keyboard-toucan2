@@ -34,16 +34,15 @@ in `config/` is what gets built.
 
 ```
 nix build            # result/{toucan_left,toucan_right,settings_reset}.uf2
-nix build .#left     # result/zmk.uf2, left half only
-nix build .#right
-nix build .#settings-reset
-nix build -L ...     # with full compiler output
+nix build -L         # same, with full compiler output
 ```
 
+- Always build everything; the flake deliberately exposes no per-half
+  targets, so the output names are always the same.
 - The left half is the split central: it holds the keymap and ZMK Studio
-  support. A keymap-only change needs only `.#left` built and flashed.
-- Every build is a clean build: about 40 s for one half, 1.5 min for all three.
-  The first build on a machine also fetches dependencies (about 3.5 min).
+  support. After a keymap-only change, flashing `toucan_left.uf2` is enough.
+- Every build is a clean build: about 1.5 min. The first build on a machine
+  also fetches dependencies (about 3.5 min).
 - A broken keymap shows up as a devicetree or compiler error in `nix build -L`.
 
 Pushing to GitHub also builds via Actions, using the official Zephyr SDK. Those
@@ -63,11 +62,18 @@ the half it is flashed to; flash the normal image again afterwards.
 
 - **Flakes only see git-tracked files.** `git add` new files before
   `nix build`; uncommitted edits to tracked files are picked up fine.
-- **ZMK Studio overrides the flashed keymap.** Anything saved from Studio is
-  stored on the keyboard and wins over `toucan.keymap`. If a freshly flashed
-  keymap seems to have no effect, use "Restore Stock Settings" in Studio (or
-  flash `settings_reset.uf2`). In the stock keymap Studio is unlocked with
-  `&studio_unlock` on the NAV layer, Z position.
+- **ZMK Studio overrides the flashed keymap, key by key.** Studio stores each
+  individually edited key (and layer reordering) on the keyboard, and those
+  entries win over `toucan.keymap`. The symptom after flashing is that most
+  keys follow the new keymap while a few keep an old binding. Fix: "Restore
+  Stock Settings" in Studio. That needs `&studio_unlock`, so keep it on a layer
+  that is certain to be reachable (currently Noom top-right and Media).
+  Building with `CONFIG_ZMK_STUDIO_LOCKING=n` did not remove the unlock prompt
+  when tried. `settings_reset.uf2` also clears it but wipes pairings too.
+- **The shield hard-codes layer numbers.** `boards/shields/toucan/toucan.dtsi`
+  activates layer 4 while the trackpad is touched and switches the trackpad to
+  scrolling on layers 1 and 2. Reordering layers in the keymap changes what
+  those numbers point at.
 - **Dependencies are pinned and hash-locked.** To bump one, change its commit
   in `config/west.yml`, set `zephyrDepsHash = ""` in `flake.nix`, run
   `nix build`, and paste the hash from the mismatch error.

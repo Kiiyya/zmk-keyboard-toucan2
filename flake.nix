@@ -45,10 +45,9 @@
           -e "s/pkg_resources.resource_filename('grpc_tools', '_proto')/os.path.join(os.path.dirname(grpc_tools.__file__), '_proto')/" \
           ../modules/lib/nanopb/generator/proto/{__init__,_utils}.py
       '';
-    in rec {
-      default = firmware;
 
-      # The three builds mirror build.yaml.
+      # The three builds mirror build.yaml. They are not exported on their own:
+      # `nix build` always builds all of them.
 
       # Left half is the split central and carries ZMK Studio.
       left = builders.buildKeyboard {
@@ -85,6 +84,8 @@
         cp ${right}/zmk.uf2 $out/toucan_right.uf2
         cp ${settings-reset}/zmk.uf2 $out/settings_reset.uf2
       '';
+    in {
+      default = firmware;
     });
 
     devShells = forAllSystems (system: {
