@@ -67,13 +67,17 @@ the half it is flashed to; flash the normal image again afterwards.
   entries win over `toucan.keymap`. The symptom after flashing is that most
   keys follow the new keymap while a few keep an old binding. Fix: "Restore
   Stock Settings" in Studio. That needs `&studio_unlock`, so keep it on a layer
-  that is certain to be reachable (currently Noom top-right and Media).
+  that is certain to be reachable (currently Bloo, layer 4: top row, left
+  inner key; Bloo is on while Noom and Navv are both held).
   Building with `CONFIG_ZMK_STUDIO_LOCKING=n` did not remove the unlock prompt
   when tried. `settings_reset.uf2` also clears it but wipes pairings too.
 - **The shield hard-codes layer numbers.** `boards/shields/toucan/toucan.dtsi`
   activates layer 4 while the trackpad is touched and switches the trackpad to
   scrolling on layers 1 and 2. Reordering layers in the keymap changes what
-  those numbers point at.
+  those numbers point at. The keymap's conditional layer (Noom + Navv, i.e.
+  layers 2 + 3, turns on layer 4) depends on the same numbering. Because the
+  trackpad turns on layer 4, any non-`&trans` key there fires while a finger
+  is on the pad.
 - **Dependencies are pinned and hash-locked.** To bump one, change its commit
   in `config/west.yml`, set `zephyrDepsHash = ""` in `flake.nix`, run
   `nix build`, and paste the hash from the mismatch error.
