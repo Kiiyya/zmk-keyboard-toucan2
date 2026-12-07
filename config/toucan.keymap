@@ -80,16 +80,16 @@
             bindings = <
 &kp ESC           &kp B  &kp L  &kp D         &kp W      &kp Z             &kp APOSTROPHE  &kp F         &kp O     &kp U      &kp J            &kp ENTER
 &sk LEFT_SHIFT    &kp N  &kp R  &kp T         &kp S      &kp G             &kp Y           &kp H         &kp A     &kp E      &kp I            &dot_excl
-&kp LEFT_CONTROL  &kp Q  &kp X  &kp M         &kp C      &kp V             &kp K           &kp P         &hyph_eq  &kp GRAVE  &comma_question  &kp RIGHT_ALT
+&kp LEFT_CONTROL  &kp Q  &kp X  &kp M         &kp C      &kp V             &kp K           &kp P         &hyph_eq  &kp GRAVE  &comma_question  &kp LEFT_ALT
                                 &kp LEFT_GUI  &kp SPACE  &noom_tri_bloo    &kp BACKSPACE   &cozy_ht 1 0  &mo 4
             >;
         };
 
         Cozy {
             bindings = <
-&trans  &kp AT         &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp HASH       &kp CARET    &kp ASTERISK       &kp LC(LEFT)   &kp LC(DOWN)  &kp LC(UP_ARROW)  &kp LC(RIGHT)  &kp PERCENT
+&trans  &kp AT         &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp HASH       &kp CARET    &kp PIPE           &kp LC(LEFT)   &kp LC(DOWN)  &kp LC(UP_ARROW)  &kp LC(RIGHT)  &kp LS(ENTER)
 &trans  &kp BACKSLASH  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp COLON      &kp EQUAL    &kp SLASH          &kp LEFT       &kp DOWN      &kp UP_ARROW      &kp RIGHT      &kp UNDERSCORE
-&trans  &kp DOLLAR     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp SEMICOLON  &kp AMPS     &kp PIPE           &kp LESS_THAN  &trans        &kp GREATER_THAN  &kp PLUS       &trans
+&trans  &kp DOLLAR     &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp SEMICOLON  &kp AMPS     &kp ASTRK          &kp LESS_THAN  &trans        &kp GREATER_THAN  &kp PLUS       &kp LC(SLASH)
                                              &trans                 &kp TAB        &trans       &kp LC(BACKSPACE)  &trans         &trans
             >;
 
@@ -121,19 +121,19 @@
         Navv {
             display-name = "Navv";
             bindings = <
-&trans  &trans      &kp RA(N7)        &kp RA(N8)        &kp RA(N9)        &trans             &trans             &kp RA(LS(H))  &kp RA(LS(J))  &kp RA(LS(K))  &kp RA(LS(L))   &kp C_VOLUME_UP
-&trans  &kp RA(Y)   &kp RA(N4)        &kp RA(N5)        &kp RA(N6)        &kp RS(RA(TAB))    &kp RA(COMMA)      &kp RA(H)      &kp RA(J)      &kp RA(K)      &kp RA(L)       &kp C_VOLUME_DOWN
-&trans  &kp RA(N0)  &kp RA(NUMBER_1)  &kp RA(NUMBER_2)  &kp RA(NUMBER_3)  &trans             &kp RA(SLASH)      &kp LS(RA(F))  &trans         &trans         &kp C_PREVIOUS  &kp C_NEXT
-                                      &trans            &kp RA(TAB)       &trans             &kp LC(BACKSPACE)  &trans         &trans
+&kp RA(LS(ESCAPE))  &trans      &kp RA(N7)        &kp RA(N8)        &kp RA(N9)        &trans       &kp RA(LS(F))  &mt (RA(F)) RA(SPACE)  &mt (RA(T)) RA(COMMA)  &mt (RA(V)) RA(SLASH)  &kp RA(A)       &kp C_VOLUME_UP
+&trans              &kp RA(Y)   &kp RA(N4)        &kp RA(N5)        &kp RA(N6)        &trans       &trans         &kp RA(H)              &kp RA(J)              &kp RA(K)              &kp RA(L)       &kp C_VOLUME_DOWN
+&trans              &kp RA(N0)  &kp RA(NUMBER_1)  &kp RA(NUMBER_2)  &kp RA(NUMBER_3)  &trans       &trans         &trans                 &trans                 &kp C_PLAY_PAUSE       &kp C_PREVIOUS  &kp C_NEXT
+                                                  &kp RA(ENTER)     &kp RA(TAB)       &kp RA(D)    &kp RA(LS(Q))  &trans                 &trans
             >;
         };
 
         Bloo {
             bindings = <
-&bt BT_CLR  &trans        &trans        &trans        &trans        &studio_unlock    &trans  &trans  &trans  &trans  &trans  &trans
-&trans      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &trans  &trans  &trans  &trans  &trans  &trans
-&trans      &trans        &trans        &trans        &trans        &trans            &trans  &trans  &trans  &trans  &trans  &trans
-                                        &trans        &trans        &trans            &trans  &trans  &trans
+&bt BT_CLR      &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &trans  &trans  &trans  &trans  &trans  &trans
+&studio_unlock  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &trans  &trans  &trans  &trans  &trans  &trans
+&trans          &trans        &trans        &trans        &trans        &trans          &trans  &trans  &trans  &trans  &trans  &trans
+                                            &trans        &trans        &trans          &trans  &trans  &trans
             >;
 
             label = "Bloo";
